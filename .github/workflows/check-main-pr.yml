@@ -5,11 +5,6 @@ on:
   pull_request:
     branches:
       - main
-    types:
-      - opened
-      - synchronize
-      - reopened
-      - edited
 
 jobs:
   restrict-source:
@@ -20,8 +15,8 @@ jobs:
       - name: Validate source branch
         run: |
           if [ "${{ github.head_ref }}" != "check" ]; then
-            echo "Error: Only the check branch can merge into main."
+            echo "Only check branch can merge into main."
             exit 1
           fi
 
-          echo "Valid source branch: check"
+          echo "Valid PR: check -> main"

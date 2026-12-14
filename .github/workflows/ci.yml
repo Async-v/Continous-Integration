@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - check
-      - main
 
   pull_request:
     branches:
@@ -47,11 +46,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: 1. Run ESLint
+      - name: Run ESLint
         run: pnpm run lint
 
-      - name: 2. Run Prettier Check
+      - name: Run Prettier Check
         run: pnpm run format:check
 
-      - name: 3. Run TypeScript Build
+      - name: Run TypeScript Build
         run: pnpm run build
