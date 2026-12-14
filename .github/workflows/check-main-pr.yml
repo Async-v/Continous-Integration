@@ -1,0 +1,27 @@
+
+name: Restrict Main PR
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+
+jobs:
+  restrict-source:
+    name: Allow PR only from check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate source branch
+        run: |
+          if [ "${{ github.head_ref }}" != "check" ]; then
+            echo "Error: Only the check branch can merge into main."
+            exit 1
+          fi
+
+          echo "Valid source branch: check"
